@@ -9,6 +9,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module">
+      const id = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim()
+      if (import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(id)) {
+        window.dataLayer = window.dataLayer || []
+        function gtag() {
+          window.dataLayer.push(arguments)
+        }
+        gtag('js', new Date())
+        gtag('config', id, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          page_location: location.origin + location.pathname,
+        })
+
+        const tag = document.createElement('script')
+        tag.async = true
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+        document.head.appendChild(tag)
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
